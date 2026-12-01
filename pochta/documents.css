@@ -1,0 +1,21 @@
+/* Экранные стили раздела «Документы и история» (Айшат). */
+#printArea { display: none; }
+
+.doc-actions, .history-filters {
+    display: flex; flex-wrap: wrap; gap: 10px; align-items: center; margin-bottom: 14px;
+}
+.doc-actions select, .history-filters input { width: auto; flex: 1 1 180px; }
+
+.table-wrap { overflow-x: auto; }
+.doc-table { width: 100%; border-collapse: collapse; font-size: 14px; }
+.doc-table th, .doc-table td {
+    padding: 10px 8px; border-bottom: 1px solid #edf1f4;
+    text-align: left; vertical-align: middle;
+}
+.doc-table th { color: #5e6f80; font-size: 13px; }
+
+.row-actions button {
+    margin: 2px 4px 2px 0; font-size: 13px; min-height: 34px; padding: 6px 10px;
+}
+.retry-button { margin-left: 8px; min-height: 34px; padding: 6px 12px; background: #b42318; }
+.retry-button:hover:not(:disabled) { background: #8f1c13; }

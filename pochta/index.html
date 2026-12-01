@@ -1,0 +1,403 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ПОЧТА — Исходящие отправления</title>
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="containers.css">
+<link rel="stylesheet" href="documents.css">
+<link rel="stylesheet" href="print.css" media="print">
+</head>
+<body>
+
+<div class="app">
+    <!-- Шапка -->
+    <header class="topbar">
+        <div class="logo">
+            <div class="logo-icon">✉</div>
+            <div>
+                <div class="logo-title">ПОЧТА</div>
+                <div class="logo-sub">ИСХОДЯЩИЕ ОТПРАВЛЕНИЯ</div>
+            </div>
+        </div>
+        <div class="operator">ОПС №125 | Оператор</div>
+    </header>
+
+    <div class="layout">
+        <!-- Боковое меню -->
+        <aside class="sidebar">
+            <nav class="sidebar-nav">
+                <button class="nav-btn active" data-target="home">
+                    <span class="nav-icon">⌂</span> Главная
+                </button>
+                <button class="nav-btn" data-target="scan">
+                    <span class="nav-icon">▦</span> Сканирование
+                </button>
+                <button class="nav-btn" data-target="containers">
+                    <span class="nav-icon">▣</span> Ёмкость
+                </button>
+                <button class="nav-btn" data-target="documents">
+                    <span class="nav-icon">▤</span> Документы
+                </button>
+                <button class="nav-btn" data-target="history">
+                    <span class="nav-icon">◷</span> История
+                </button>
+            </nav>
+        </aside>
+
+        <!-- Основной контент -->
+        <main class="content">
+
+            <!-- ===== ГЛАВНАЯ ===== -->
+            <section id="page-home" class="page active">
+                <div class="page-header">
+                    <h1>Главная</h1>
+                    <p class="page-sub">Обзор исходящих сообщений</p>
+                </div>
+
+                <!-- Карточки статистики -->
+                <div class="stats-grid">
+                    <div class="stat-card">
+                        <div class="stat-label">Всего отправлений</div>
+                        <div class="stat-value" id="statTotal">0</div>
+                        <div class="stat-foot">За текущую смену</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-label">Принято</div>
+                        <div class="stat-value" id="statAccepted">0</div>
+                        <div class="stat-foot">За текущую смену</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-label">К возврату</div>
+                        <div class="stat-value" id="statReturn">0</div>
+                        <div class="stat-foot">За текущую смену</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-label">К отправке дальше</div>
+                        <div class="stat-value" id="statForward">0</div>
+                        <div class="stat-foot">За текущую смену</div>
+                    </div>
+                </div>
+
+                <!-- Быстрые действия -->
+                <h2 class="section-title">Быстрые действия</h2>
+                <p class="section-sub">Основные операции с отправлениями</p>
+                <div class="quick-grid">
+                    <button class="quick-card" data-go="scan">
+                        <div class="quick-title">Сканировать отправление</div>
+                        <div class="quick-desc">Считать штрихкод или ввести вручную</div>
+                    </button>
+                    <button class="quick-card" data-go="containers">
+                        <div class="quick-title">Управление ёмкостями</div>
+                        <div class="quick-desc">Назначить отправления в ёмкость</div>
+                    </button>
+                    <button class="quick-card" data-go="documents">
+                        <div class="quick-title">Печать документов</div>
+                        <div class="quick-desc">Ярлыки и накладные</div>
+                    </button>
+                </div>
+
+                <!-- Последние операции -->
+                <h2 class="section-title">Последние операции</h2>
+                <p class="section-sub">История последних операций за текущую смену</p>
+                <div class="table-card">
+                    <table class="op-table">
+                        <thead>
+                            <tr>
+                                <th>Штрихкод</th>
+                                <th>Тип операции</th>
+                                <th>Время</th>
+                                <th>Статус</th>
+                            </tr>
+                        </thead>
+                        <tbody id="opsTableBody">
+                            <tr><td colspan="4" style="text-align:center;color:#64748B;">Операций пока нет</td></tr>
+                        </tbody>
+                    </table>
+                </div>
+            </section>
+
+            <!-- ===== СКАНИРОВАНИЕ ===== -->
+            <section id="page-scan" class="page">
+                <div class="page-header">
+                    <h1>Сканирование</h1>
+                    <p class="page-sub">Поиск, проверка и подготовка отправлений к распределению</p>
+                </div>
+
+                <div class="panel">
+                    <h2>1. Поиск отправления</h2>
+                    <p class="hint">Введите штрихкод вручную или используйте сканер штрихкодов — он вводит код в это поле.</p>
+                    <div class="search-row">
+                        <input type="text" id="barcodeInput" placeholder="Введите или отсканируйте штрихкод" autocomplete="off">
+                        <button id="findButton">Найти</button>
+                        <button id="clearButton" class="button-secondary">Очистить</button>
+                    </div>
+                    <div id="message" class="message"></div>
+                    <div id="integrationStatus" class="hint"></div>
+                </div>
+
+                <section id="shipmentInfo" class="panel hidden">
+                    <div class="section-heading">
+                        <h2>2. Информация об отправлении</h2>
+                        <span id="statusBadge" class="status-badge"></span>
+                    </div>
+                    <div class="details-grid">
+                        <div class="detail"><span>Штрихкод</span><strong id="infoId">—</strong></div>
+                        <div class="detail"><span>Получатель</span><strong id="infoRecipient">—</strong></div>
+                        <div class="detail"><span>Адрес</span><strong id="infoAddress">—</strong></div>
+                        <div class="detail"><span>Тип отправления</span><strong id="infoType">—</strong></div>
+                        <div class="detail"><span>Источник</span><strong id="infoSource">—</strong></div>
+                        <div class="detail"><span>Направление</span><strong id="infoDirection">—</strong></div>
+                        <div class="detail"><span>Срок хранения до</span><strong id="infoStorageEndDate">—</strong></div>
+                        <div class="detail"><span>Ёмкость</span><strong id="infoContainer">—</strong></div>
+                    </div>
+                    <div id="checkResult" class="check-result"></div>
+                    <div class="action-row">
+                        <button id="editButton">Редактировать данные</button>
+                        <button id="sendButton">Передать в распределение</button>
+                    </div>
+                </section>
+
+                <section id="editForm" class="panel hidden">
+                    <h2>3. Редактирование данных</h2>
+                    <p class="hint">Проверьте данные отправления. После сохранения программа повторно проверит возможность передачи.</p>
+                    <form id="shipmentEditForm" class="form-grid">
+                        <label>Получатель <input type="text" id="editRecipient" required></label>
+                        <label>Адрес <input type="text" id="editAddress" required></label>
+                        <label>Тип отправления
+                            <select id="editType">
+                                <option value="Письмо">Письмо</option>
+                                <option value="Посылка">Посылка</option>
+                                <option value="Бандероль">Бандероль</option>
+                            </select>
+                        </label>
+                        <label>Категория
+                            <select id="editDirection">
+                                <option value="accepted">Принятое</option>
+                                <option value="forward">Досылаемое</option>
+                                <option value="return">Возвращаемое</option>
+                            </select>
+                        </label>
+                        <label>Срок хранения до <input type="date" id="editStorageEndDate"></label>
+                        <div class="action-row form-buttons">
+                            <button type="submit">Сохранить изменения</button>
+                            <button type="button" id="cancelEditButton" class="button-secondary">Отмена</button>
+                        </div>
+                    </form>
+                </section>
+            </section>
+
+            <!-- ===== ЁМКОСТИ ===== -->
+            <section id="page-containers" class="page">
+                <div class="page-header">
+                    <h1>Ёмкости</h1>
+                    <p class="page-sub">Назначение отправлений и контроль заполнения</p>
+                </div>
+
+                <div class="panel" id="containersPanel">
+                    <h2>Ёмкости на текущую смену</h2>
+                    <p class="hint">Отправления вкладываются в ёмкость своего направления (город получателя). Когда ёмкость заполнена, создаётся новая. Закрытую ёмкость можно переоткрыть, пока она не вошла в накладную.</p>
+
+                    <div class="action-row container-create">
+                        <input type="text" id="newContainerDirection" placeholder="Город (например, Москва)">
+                        <select id="newContainerKind">
+                            <option value="bag">Мешок</option>
+                            <option value="box">Коробка</option>
+                            <option value="pallet">Паллет</option>
+                            <option value="roll">Рулон</option>
+                        </select>
+                        <button id="newContainerButton">Создать ёмкость</button>
+                    </div>
+
+                    <div id="containersMessage" class="message"></div>
+
+                    <div class="table-wrap">
+                        <table class="doc-table">
+                            <thead>
+                            <tr>
+                                <th>Номер</th><th>Направление</th><th>Вид ёмкости</th>
+                                <th>Вид вложения</th><th>Состав</th><th>Статус</th><th>Действия</th>
+                            </tr>
+                            </thead>
+                            <tbody id="containersTableBody"></tbody>
+                        </table>
+                    </div>
+                    <p id="containersEmpty" class="hint">Ёмкостей пока нет. Они создаются автоматически при вложении первого отправления.</p>
+                </div>
+            </section>
+
+            <!-- ===== ДОКУМЕНТЫ ===== -->
+            <section id="page-documents" class="page">
+                <div class="page-header">
+                    <h1>Документы</h1>
+                    <p class="page-sub">Формирование и печать сопроводительных документов</p>
+                </div>
+
+                <div class="panel" id="documentsPanel">
+                    <h2>Документы для исходящих отправлений</h2>
+                    <p class="hint">Ярлык формируется для закрытой ёмкости. Накладная ф.23а — по всем закрытым ёмкостям, которые ещё не вошли в накладную.</p>
+
+                    <div id="docMessage" class="message"></div>
+
+                    <div class="doc-actions">
+                        <select id="docContainerSelect"></select>
+                        <button id="createLabelButton">Сформировать ярлык</button>
+                        <button id="createInvoiceButton">Сформировать накладную ф.23а</button>
+                    </div>
+
+                    <h3>Поиск в истории</h3>
+                    <div class="history-filters">
+                        <input type="text" id="historyNumber" placeholder="Номер ёмкости или накладной">
+                        <input type="date" id="historyDate">
+                        <input type="text" id="historyDirection" placeholder="Направление (часть названия)">
+                        <button id="historySearchButton">Найти</button>
+                        <button id="historyResetButton" class="button-secondary">Сбросить</button>
+                    </div>
+
+                    <div class="table-wrap">
+                        <table class="doc-table">
+                            <thead>
+                            <tr><th>Документ</th><th>Тип</th><th>Создан</th><th>Печатей</th><th>Действия</th></tr>
+                            </thead>
+                            <tbody id="docTableBody"></tbody>
+                        </table>
+                    </div>
+                    <p id="docEmpty" class="hint">Документов пока нет.</p>
+                </div>
+            </section>
+
+            <!-- ===== ИСТОРИЯ ===== -->
+            <section id="page-history" class="page">
+                <div class="page-header">
+                    <h1>История</h1>
+                    <p class="page-sub">Просмотр действий операторов и статусов отправлений</p>
+                </div>
+
+                <div class="panel">
+                    <h2>Журнал операций</h2>
+                    <div class="table-wrap">
+                        <table class="doc-table">
+                            <thead>
+                            <tr>
+                                <th>Дата и время</th>
+                                <th>Штрихкод</th>
+                                <th>Операция</th>
+                                <th>Оператор</th>
+                                <th>Статус</th>
+                            </tr>
+                            </thead>
+                            <tbody id="historyTableBody">
+                                <tr><td colspan="5" style="text-align:center;color:#64748B;">Журнал пуст</td></tr>
+                            </tbody>
+                        </table>
+                    </div>
+                    <p class="hint">Показаны последние операции за текущую смену.</p>
+                </div>
+            </section>
+
+        </main>
+    </div>
+</div>
+
+<div id="printArea"></div>
+
+<footer>Учебный прототип • Обработка исходящей почты</footer>
+
+<script src="js/data.js"></script>
+<script src="js/scan.js"></script>
+<script src="js/containers.js"></script>
+<script src="js/documents.js"></script>
+
+<script>
+// ===== Навигация между страницами =====
+(function () {
+    const navBtns = document.querySelectorAll('.nav-btn');
+    const pages = document.querySelectorAll('.page');
+
+    function goTo(name) {
+        navBtns.forEach(b => b.classList.toggle('active', b.dataset.target === name));
+        pages.forEach(p => p.classList.toggle('active', p.id === 'page-' + name));
+        if (name === 'home') refreshHome();
+        if (name === 'history') refreshHistory();
+    }
+
+    navBtns.forEach(btn => btn.addEventListener('click', () => goTo(btn.dataset.target)));
+    document.querySelectorAll('.quick-card').forEach(c => c.addEventListener('click', () => goTo(c.dataset.go)));
+
+    // ===== Статистика на главной =====
+    function refreshHome() {
+        const total = shipments.length;
+        const accepted = shipments.filter(s => s.direction === 'accepted').length;
+        const ret = shipments.filter(s => s.direction === 'return').length;
+        const fwd = shipments.filter(s => s.direction === 'forward').length;
+        document.getElementById('statTotal').textContent = total;
+        document.getElementById('statAccepted').textContent = accepted;
+        document.getElementById('statReturn').textContent = ret;
+        document.getElementById('statForward').textContent = fwd;
+
+        // Последние операции — берём из localStorage-журнала или генерируем по статусам
+        const ops = loadOps();
+        const tbody = document.getElementById('opsTableBody');
+        tbody.innerHTML = '';
+        if (ops.length === 0) {
+            tbody.innerHTML = '<tr><td colspan="4" style="text-align:center;color:#64748B;">Операций пока нет</td></tr>';
+        } else {
+            ops.slice(0, 6).forEach(op => {
+                const tr = document.createElement('tr');
+                tr.innerHTML = '<td>' + escHtml(op.barcode) + '</td>' +
+                    '<td>' + escHtml(op.type) + '</td>' +
+                    '<td>' + escHtml(op.time) + '</td>' +
+                    '<td><span class="op-status ' + (op.ok ? 'ok' : 'warn') + '">' + escHtml(op.status) + '</span></td>';
+                tbody.appendChild(tr);
+            });
+        }
+    }
+
+    function loadOps() {
+        try {
+            const saved = localStorage.getItem('postalOps');
+            return saved ? JSON.parse(saved) : [];
+        } catch (e) { return []; }
+    }
+
+    window.addOp = function (barcode, type, status, ok) {
+        const ops = loadOps();
+        const now = new Date();
+        const time = String(now.getHours()).padStart(2, '0') + ':' + String(now.getMinutes()).padStart(2, '0');
+        ops.unshift({ barcode, type, time, status, ok: !!ok, at: now.toISOString() });
+        localStorage.setItem('postalOps', JSON.stringify(ops.slice(0, 50)));
+    };
+
+    // ===== Журнал истории =====
+    function refreshHistory() {
+        const ops = loadOps();
+        const tbody = document.getElementById('historyTableBody');
+        tbody.innerHTML = '';
+        if (ops.length === 0) {
+            tbody.innerHTML = '<tr><td colspan="5" style="text-align:center;color:#64748B;">Журнал пуст</td></tr>';
+            return;
+        }
+        ops.forEach(op => {
+            const tr = document.createElement('tr');
+            tr.innerHTML = '<td>' + escHtml(op.time) + '</td>' +
+                '<td>' + escHtml(op.barcode) + '</td>' +
+                '<td>' + escHtml(op.type) + '</td>' +
+                '<td>Оператор</td>' +
+                '<td><span class="op-status ' + (op.ok ? 'ok' : 'warn') + '">' + escHtml(op.status) + '</span></td>';
+            tbody.appendChild(tr);
+        });
+    }
+
+    function escHtml(v) {
+        return String(v === null || v === undefined ? '' : v).replace(/[&<>"']/g, function (c) {
+            return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c];
+        });
+    }
+
+    // Запуск: показываем главную
+    refreshHome();
+})();
+</script>
+</body>
+</html>

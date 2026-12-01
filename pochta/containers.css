@@ -1,0 +1,18 @@
+/* Стили раздела «Ёмкости» (Оля). */
+.container-create { margin-bottom: 16px; }
+.container-create input { flex: 1 1 220px; width: auto; }
+.container-create select { flex: 0 1 160px; width: auto; }
+
+.details-row > td { background: #f7fafc; }
+.details-row .hint { margin: 4px 0 10px; }
+
+.req-form { margin-top: 12px; }
+.req-grid {
+    display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 10px;
+}
+.req-grid label {
+    display: flex; flex-direction: column; gap: 4px; font-size: 13px; color: #5e6f80;
+}
+.req-grid input, .req-grid select { width: 100%; }
+.req-grid input:disabled, .req-grid select:disabled { background: #f1f4f7; color: #7a8896; }
+.req-form .action-row { margin-top: 12px; }

@@ -1,0 +1,32 @@
+/* Печатные формы: ярлык и накладная ф.23а. Подключается с media="print". */
+@page { size: A4; margin: 12mm; }
+
+@media print {
+    body { padding: 0; background: #fff; color: #000; }
+    .page, footer { display: none !important; }
+    #printArea { display: block !important; }
+
+    .label-sheet, .invoice-sheet { font-family: Arial, Helvetica, sans-serif; color: #000; }
+    .label-sheet {
+        width: 100mm; padding: 6mm; border: 1px solid #000; page-break-inside: avoid;
+    }
+    .label-sheet h2, .invoice-sheet h2 { margin: 0 0 4mm; font-size: 14pt; }
+
+    .label-table, .meta-table, .rows-table {
+        width: 100%; border-collapse: collapse; font-size: 10pt;
+    }
+    .label-table th, .label-table td,
+    .meta-table th, .meta-table td,
+    .rows-table th, .rows-table td {
+        border: 1px solid #000; padding: 3px 5px; text-align: left;
+    }
+    .label-table th { width: 40%; }
+
+    .barcode-block { margin-top: 4mm; text-align: center; }
+    .barcode-caption { font-size: 9pt; }
+    .barcode-text { font-family: "Courier New", monospace; font-size: 14pt; letter-spacing: 2px; }
+
+    .invoice-sheet { width: 100%; }
+    .rows-table { margin-top: 6mm; }
+    .note { font-size: 9pt; margin-top: 4mm; }
+}
